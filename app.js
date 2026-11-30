@@ -46,11 +46,13 @@ function showFallback(reason = 'webgl-unavailable') {
       strip.style.backgroundImage = `url("${image.getAttribute('src')}")`;
       strip.style.backgroundPosition = `${-slice * width / slices}px 0`;
       strip.style.transform = `translate(-50%,-50%) translate3d(${radius*Math.sin(curve)}px,0,${radius*(Math.cos(curve)-1)}px) rotateY(${curve}rad)`;
+      // Keep each piece of the caption on the same curved surface as its paper.
+      const caption = document.createElement('span'); caption.className = 'css-paper-caption';
+      caption.textContent = link.querySelector('strong').textContent;
+      caption.style.left = `${-slice * width / slices}px`;
+      strip.append(caption);
       link.append(strip);
     }
-    const caption = document.createElement('span'); caption.className = 'css-paper-caption';
-    caption.textContent = link.querySelector('strong').textContent; caption.setAttribute('aria-hidden', 'true');
-    link.append(caption);
   });
   const play = document.createElement('button');
   play.type = 'button'; play.className = 'ribbon-motion-choice';
